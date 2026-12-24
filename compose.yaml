@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "booking", "-d", "booking"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  receiver:
+    image: node:22-alpine
+    command: ["node", "/receiver.mjs"]
+    user: node
+    volumes:
+      - ./hooks.mjs:/receiver.mjs:ro
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://booking:local-demo@db:5432/booking
+      WEBHOOK_URL: http://receiver:8080/events
+    ports:
+      - "127.0.0.1:${IPANEMA_PORT:-3090}:3090"
+    depends_on:
+      db:
+        condition: service_healthy
+      receiver:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3090/api/calendar/demo').then(r=>process.exit(r.ok?0:1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  data:
