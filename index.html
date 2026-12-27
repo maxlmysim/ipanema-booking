@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Легко — онлайн-запись</title>
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="icon" href="./dance.svg" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./" aria-label="Легко, главная">
+          <svg
+            viewBox="0 0 40 40"
+            width="38"
+            height="38"
+            fill="none"
+            stroke="white"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="1" y="3" width="38" height="36" rx="12" fill="#087768" stroke="none" />
+            <path d="M12 2v7M28 2v7M11 22l6 6 12-13" /></svg
+          >Легко</a
+        >
+        <a href="./?client" id="clientLink"><span data-icon="calendar"></span>Мои записи</a>
+        <a href="./?admin" id="adminLink" class="outline"
+          >Для бизнеса<span data-icon="arrow"></span
+        ></a>
+      </nav>
+    </header>
+    <div style="background:#e5f6ef;text-align:center;padding:9px 16px;color:#20564b;font:14px/1.5 system-ui">Демо в этом браузере · Введите вымышленные данные, например +7 999 123-45-67 · Код <b>0000</b></div><main><p role="status">Загружаем расписание…</p></main>
+    <dialog aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Отменить запись?</h2>
+      <p></p>
+      <form method="dialog" class="row">
+        <button value="stay">Оставить</button
+        ><button class="danger" value="cancel">Отменить запись</button>
+      </form>
+    </dialog>
+    <dialog id="sms" aria-labelledby="sms-title" aria-describedby="sms-description">
+      <button type="button" class="dismiss" aria-label="Закрыть">×</button>
+      <h2 id="sms-title">Код из СМС</h2>
+      <p id="sms-description">Подтвердите запись для номера <strong></strong></p>
+      <form>
+        <input
+          aria-label="Код из СМС"
+          name="code"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          pattern="[0-9]{4}"
+          required
+          maxlength="4"
+          placeholder="••••"
+          autofocus
+        />
+        <small>Тестовый код <b>0000</b> действует 5 минут. СМС не отправляется.</small>
+        <div role="alert"></div>
+        <button type="submit" class="primary">Подтвердить запись</button>
+        <div class="row">
+          <button type="button" class="link" id="editPhone">Изменить номер</button>
+          <button type="button" class="link" id="repeatCode">Запросить ещё раз</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>
